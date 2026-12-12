@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.github
+designs
+.env*
+!.env.example
+data/posts.json
+data/posts.json.tmp
+public/uploads/*
+!public/uploads/.gitkeep
+Dockerfile
+docker-compose.yml
+README.md
