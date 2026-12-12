@@ -40,7 +40,7 @@ Pushing to `main` runs GitHub Actions:
 
 - **GitHub Pages** publishes the public reading site to https://wexioin.github.io/personal_blog/
 - **CI** installs dependencies and runs `npm run build`.
-- **Deploy** builds a Docker image and publishes `ghcr.io/wexioin/personal_website:latest`.
+- **Deploy** builds a Docker image and publishes `ghcr.io/wexioin/personal_blog:latest`.
 
 The Pages copy is the public notebook: home, about, and published posts. Sign-in, writing, and new comments stay on your computer, because GitHub Pages cannot run the server. Private drafts are not included.
 
@@ -59,7 +59,7 @@ docker run -d --name notebook -p 3000:3000 \
   --env-file website/.env.local \
   -v "$PWD/website/data:/app/data" \
   -v "$PWD/website/public/uploads:/app/public/uploads" \
-  ghcr.io/wexioin/personal_website:latest
+  ghcr.io/wexioin/personal_blog:latest
 ```
 
 Keep the `website/data` and `website/public/uploads` folders. That is the notebook. Replacing the container does not replace them as long as those two volumes stay mounted.
