@@ -5,8 +5,6 @@ import { isAuthor } from "@/lib/auth";
 import { listEditorFonts } from "@/lib/store";
 import "./globals.css";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: {
     default: "a small notebook",

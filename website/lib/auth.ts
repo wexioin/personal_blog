@@ -45,6 +45,7 @@ export function createSessionToken() {
 }
 
 export async function isAuthor() {
+  if (process.env.GITHUB_PAGES === "1") return false;
   const secret = sessionSecret();
   if (!secret) return false;
   const jar = await cookies();

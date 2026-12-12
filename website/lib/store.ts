@@ -4,21 +4,30 @@ import { DEFAULT_CATEGORIES, EDITOR_FONTS } from "./fonts";
 import type { Comment, Database, Post } from "./types";
 
 const file = path.join(process.cwd(), "data", "posts.json");
+const publishedFile = path.join(process.cwd(), "data", "published.json");
 
 function empty(): Database {
   return { posts: [], comments: [], fonts: [] };
 }
 
+function parseDatabase(raw: string): Database | null {
+  const data = JSON.parse(raw) as Database;
+  if (!Array.isArray(data.posts) || !Array.isArray(data.comments)) return null;
+  if (!Array.isArray(data.fonts)) data.fonts = [];
+  return data;
+}
+
 function read(): Database {
-  try {
-    const raw = fs.readFileSync(file, "utf8");
-    const data = JSON.parse(raw) as Database;
-    if (!Array.isArray(data.posts) || !Array.isArray(data.comments)) return empty();
-    if (!Array.isArray(data.fonts)) data.fonts = [];
-    return data;
-  } catch {
-    return empty();
+  for (const candidate of [file, publishedFile]) {
+    try {
+      if (!fs.existsSync(candidate)) continue;
+      const data = parseDatabase(fs.readFileSync(candidate, "utf8"));
+      if (data) return data;
+    } catch {
+      continue;
+    }
   }
+  return empty();
 }
 
 function write(db: Database) {

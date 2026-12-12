@@ -1,0 +1,37 @@
+{
+  "posts": [
+    {
+      "id": "0480097a-e7d7-4eb8-81c7-c6778a504b23",
+      "title": "dfdf",
+      "content": "<p><span style=\"font-family:Martel Sans\">cha</span>n<span style=\"font-family:Pangolin\">ge</span> <span style=\"font-family:Playpen Sans\">font!</span></p>",
+      "category": "Hobbies",
+      "isPrivate": false,
+      "draft": false,
+      "pinned": false,
+      "createdAt": "2026-12-12T08:46:42.263Z",
+      "updatedAt": "2026-12-12T08:46:42.263Z"
+    },
+    {
+      "id": "f9b52237-4e5d-45c4-af66-ea4f7bf271cd",
+      "title": "Waves",
+      "titleFont": "Cantarell",
+      "content": "<p><span style=\"font-family:Comic Neue\">The week before we started this letter project, I went to my favorite artist (wave to earth)’s concert. The part I appreciate most about their songs is their theme of admitting failure and flaws so that they can move forward. This always reminds me not to be afraid of failure, encouraging me that I can always stand up again and overcome it instead of stopping there. So, I wanted to carry this message into this project, where I thought of words like “courage” and “hope.” And then, I chose the phrase “begin, again.” because I know beginning something new or trying again at something I failed at before is always hard for me, and I wanted to give a message that makes me stronger and encourages those who are like me. The image below shows my brainstorming for the font. I initially was thinking of using the “just me again down here” font, which has a capital G that looks like a reload symbol (↺). However, after the first day of demonstration, I realized that this font has so many curvy points and is so thin, which would be challenging because of the increased use of soft slabs. So, I ended up choosing the “Boldonse” font with cleaner lines.</span></p><img src=\"/uploads/cd7b29f0-fdd3-40db-8bdb-90b96aee9aad.jpg\" alt=\"\" /><p>Good bye!</p>",
+      "category": "Hobbies",
+      "isPrivate": false,
+      "draft": false,
+      "pinned": true,
+      "createdAt": "2026-12-12T08:52:46.846Z",
+      "updatedAt": "2026-12-12T08:55:14.972Z"
+    }
+  ],
+  "comments": [
+    {
+      "id": "bb9df4f1-6dd8-4868-8e0f-49a02fcd0d79",
+      "postId": "f9b52237-4e5d-45c4-af66-ea4f7bf271cd",
+      "name": "keke",
+      "body": "wow beautiful",
+      "createdAt": "2026-12-12T08:54:14.890Z"
+    }
+  ],
+  "fonts": []
+}

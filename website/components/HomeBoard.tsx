@@ -1,33 +1,22 @@
+"use client";
+
 import Link from "next/link";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { PostCard } from "@/components/PostCard";
-import { isAuthor } from "@/lib/auth";
-import { getAllPosts, listCategories } from "@/lib/store";
 import type { Post } from "@/lib/types";
 
-function inCategory(post: Post, category: string) {
-  return !category || post.category === category;
-}
-
-export default async function HomePage({
-  searchParams,
-}: {
-  searchParams: Promise<{ category?: string }>;
-}) {
-  const params = await searchParams;
-  const category = typeof params.category === "string" ? params.category : "";
-  const author = await isAuthor();
-  const posts = getAllPosts();
+function Board({ posts, categories }: { posts: Post[]; categories: string[] }) {
+  const category = useSearchParams().get("category") ?? "";
+  const inCategory = (post: Post) => !category || post.category === category;
   const published = posts
-    .filter((post) => !post.draft && (author || !post.isPrivate) && inCategory(post, category))
+    .filter((post) => !post.draft && inCategory(post))
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const pinned = published.find((post) => post.pinned);
   const recent = published.filter((post) => post.id !== pinned?.id);
-  const drafts = author
-    ? posts
-        .filter((post) => post.draft && inCategory(post, category))
-        .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
-    : [];
-  const categories = listCategories();
+  const drafts = posts
+    .filter((post) => post.draft && inCategory(post))
+    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   const emptyCopy = category ? "Nothing in this category yet." : "No writings yet.";
 
   return (
@@ -82,5 +71,13 @@ export default async function HomePage({
         </section>
       )}
     </div>
+  );
+}
+
+export function HomeBoard({ posts, categories }: { posts: Post[]; categories: string[] }) {
+  return (
+    <Suspense>
+      <Board posts={posts} categories={categories} />
+    </Suspense>
   );
 }

@@ -15,6 +15,17 @@ export function firstImage(html: string) {
   return match[1].startsWith("/uploads/") ? match[1] : null;
 }
 
+export function publicSrc(src: string) {
+  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  return src.startsWith("/") ? `${base}${src}` : src;
+}
+
+export function withPublicSrc(html: string) {
+  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  if (!base) return html;
+  return html.replace(/src=(["'])\/uploads\//g, `src=$1${base}/uploads/`);
+}
+
 export function formatCardDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-US", {
     month: "short",

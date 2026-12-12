@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { logout } from "@/app/actions";
+import { LogoutButton } from "@/components/LogoutButton";
 
 export function Header({ loggedIn }: { loggedIn: boolean }) {
   const path = usePathname();
@@ -34,9 +34,7 @@ export function Header({ loggedIn }: { loggedIn: boolean }) {
         {path !== "/login" && (
           <div className="nav-end">
             {loggedIn ? (
-              <form action={logout}>
-                <button type="submit">reader mode</button>
-              </form>
+              <LogoutButton />
             ) : (
               <Link href="/login">for kelly</Link>
             )}

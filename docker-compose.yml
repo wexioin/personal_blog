@@ -4,8 +4,8 @@ services:
     ports:
       - "3000:3000"
     env_file:
-      - .env.local
+      - ./website/.env.local
     volumes:
-      - ./data:/app/data
-      - ./public/uploads:/app/public/uploads
+      - ./website/data:/app/data
+      - ./website/public/uploads:/app/public/uploads
     restart: unless-stopped

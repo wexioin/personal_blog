@@ -4,11 +4,10 @@ node_modules
 .github
 designs
 .env*
-!.env.example
-data/posts.json
-data/posts.json.tmp
-public/uploads/*
-!public/uploads/.gitkeep
+website/data/posts.json
+website/data/posts.json.tmp
+website/public/uploads/*
+!website/public/uploads/.gitkeep
 Dockerfile
 docker-compose.yml
 README.md

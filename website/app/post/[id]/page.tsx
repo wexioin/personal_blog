@@ -5,10 +5,17 @@ import { addComment, deleteComment } from "@/app/actions";
 import { DeletePostButton } from "@/components/DeletePostButton";
 import { isAuthor } from "@/lib/auth";
 import { sanitizePostHtml } from "@/lib/sanitize";
-import { getComments, getPost, listEditorFonts } from "@/lib/store";
-import { formatLongDate } from "@/lib/text";
+import { getAllPosts, getComments, getPost, listEditorFonts } from "@/lib/store";
+import { formatLongDate, withPublicSrc } from "@/lib/text";
 
-type PageProps = { params: Promise<{ id: string }>; searchParams: Promise<{ comment?: string }> };
+type PageProps = { params: Promise<{ id: string }> };
+
+export function generateStaticParams() {
+  if (process.env.GITHUB_PAGES !== "1") return [];
+  return getAllPosts()
+    .filter((post) => !post.draft && !post.isPrivate)
+    .map((post) => ({ id: post.id }));
+}
 
 async function loadReadablePost(id: string) {
   const post = getPost(id);
@@ -24,9 +31,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return { title: post.title };
 }
 
-export default async function PostPage({ params, searchParams }: PageProps) {
+export default async function PostPage({ params }: PageProps) {
   const { id } = await params;
-  const query = await searchParams;
   const post = await loadReadablePost(id);
   if (!post) notFound();
   const author = await isAuthor();
@@ -56,7 +62,7 @@ export default async function PostPage({ params, searchParams }: PageProps) {
             <DeletePostButton id={post.id} />
           </div>
         )}
-        <div className="prose" dangerouslySetInnerHTML={{ __html: sanitizePostHtml(post.content) }} />
+        <div className="prose" dangerouslySetInnerHTML={{ __html: withPublicSrc(sanitizePostHtml(post.content)) }} />
       </article>
 
       {showComments && (
@@ -80,16 +86,17 @@ export default async function PostPage({ params, searchParams }: PageProps) {
               <p>{comment.body}</p>
             </article>
           ))}
-          <form className="comment-form" action={addComment}>
-            <h3>Leave a comment</h3>
-            <input type="hidden" name="postId" value={post.id} />
-            <input name="name" placeholder="Name" aria-label="Name" maxLength={80} required />
-            <textarea name="body" placeholder="Comment" aria-label="Comment" maxLength={2000} required rows={4} />
-            {query.comment === "missing" ? <p className="form-error">Add your name and a comment.</p> : null}
-            <button className="btn" type="submit">
-              Leave a comment
-            </button>
-          </form>
+          {process.env.GITHUB_PAGES === "1" ? null : (
+            <form className="comment-form" action={addComment}>
+              <h3>Leave a comment</h3>
+              <input type="hidden" name="postId" value={post.id} />
+              <input name="name" placeholder="Name" aria-label="Name" maxLength={80} required />
+              <textarea name="body" placeholder="Comment" aria-label="Comment" maxLength={2000} required rows={4} />
+              <button className="btn" type="submit">
+                Leave a comment
+              </button>
+            </form>
+          )}
         </section>
       )}
     </div>
