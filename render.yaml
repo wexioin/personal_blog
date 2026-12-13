@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: a-small-notebook
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /
+    envVars:
+      - key: BLOG_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+    disk:
+      name: notebook
+      mountPath: /data
+      sizeGB: 1

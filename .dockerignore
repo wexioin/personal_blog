@@ -8,6 +8,7 @@ website/data/posts.json
 website/data/posts.json.tmp
 website/public/uploads/*
 !website/public/uploads/.gitkeep
+!website/public/uploads/cd7b29f0-fdd3-40db-8bdb-90b96aee9aad.jpg
 Dockerfile
 docker-compose.yml
 README.md
